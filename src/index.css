@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 50% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 44% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 47% 6%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 190 95% 55%;
+    --primary-foreground: 224 60% 5%;
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 12%;
+    --muted-foreground: 215 18% 58%;
+    --accent: 217 40% 16%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 30% 16%;
+    --input: 215 30% 18%;
+    --ring: 190 95% 55%;
+    --radius: 0.7rem;
+
+    --accent-cyan: 190 95% 55%;
+    --accent-violet: 265 90% 66%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    /* Ambient "scanner" backdrop: layered radial glows + faint grid. */
+    background-color: hsl(224 50% 4%);
+    background-image:
+      radial-gradient(
+        ellipse 80% 50% at 50% -10%,
+        hsl(190 95% 55% / 0.08),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 100% 0%,
+        hsl(265 90% 66% / 0.06),
+        transparent 50%
+      ),
+      linear-gradient(
+        to bottom,
+        transparent,
+        hsl(224 50% 3% / 0.4)
+      );
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Glass panel surface. */
+  .glass {
+    background: hsl(222 44% 7% / 0.7);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid hsl(215 30% 18% / 0.7);
+  }
+
+  .glass-strong {
+    background: hsl(222 44% 8% / 0.85);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid hsl(215 30% 20% / 0.8);
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      100deg,
+      hsl(var(--accent-cyan)),
+      hsl(var(--accent-violet))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .grid-backdrop {
+    background-image:
+      linear-gradient(hsl(215 30% 20% / 0.25) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(215 30% 20% / 0.25) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .glow-primary {
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.4),
+      0 0 24px -4px hsl(var(--primary) / 0.5);
+  }
+
+  .glow-danger {
+    box-shadow:
+      0 0 0 1px hsl(0 80% 60% / 0.5),
+      0 0 22px -6px hsl(0 80% 60% / 0.55);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(215 30% 28%);
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .animate-in-up {
+    animation: in-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-fade {
+    animation: fade 0.5s ease both;
+  }
+}
+
+@keyframes in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.66, 0, 0, 1) infinite;
+}
+
+/* React Flow dark theming */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__background {
+  background: transparent;
+}
+.react-flow__edge-text {
+  fill: hsl(var(--muted-foreground));
+  font-size: 10px;
+}
+.react-flow__edge-textbg {
+  fill: hsl(224 50% 5%);
+}
+.react-flow__handle {
+  opacity: 0;
+  border: none;
+}
+.react-flow__controls-button {
+  background: hsl(222 44% 8%) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.react-flow__controls-button:hover {
+  background: hsl(217 40% 16%) !important;
+}
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+.react-flow__minimap {
+  border-radius: 8px;
+  overflow: hidden;
+}
